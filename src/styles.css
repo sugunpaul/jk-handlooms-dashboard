@@ -1,0 +1,126 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Roboto", "Roboto Fallback", Arial, sans-serif;
+  --font-sans: "Roboto", "Roboto Fallback", Arial, sans-serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --color-khaki: var(--khaki);
+  --color-caramel: var(--caramel);
+  --color-coffee: var(--coffee);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.375rem;
+  /* Brand: cream blush #E8D3B8, golden beige #E0C49F, khaki #B5885E, caramel #734120, coffee #452816 */
+  --cream: oklch(0.975 0.012 75);
+  --beige: oklch(0.87 0.05 72);
+  --khaki: oklch(0.65 0.08 62);
+  --caramel: oklch(0.42 0.09 50);
+  --coffee: oklch(0.3 0.055 50);
+  --background: oklch(0.995 0.003 80);
+  --foreground: oklch(0.27 0.04 50);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.42 0.09 50);
+  --primary-foreground: oklch(0.985 0.01 80);
+  --secondary: oklch(0.965 0.016 75);
+  --secondary-foreground: oklch(0.3 0.055 50);
+  --muted: oklch(0.97 0.01 75);
+  --muted-foreground: oklch(0.52 0.03 55);
+  --accent: oklch(0.95 0.025 75);
+  --accent-foreground: oklch(0.3 0.055 50);
+  --destructive: oklch(0.52 0.17 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.52 0.09 150);
+  --warning: oklch(0.66 0.13 70);
+  --border: oklch(0.915 0.018 75);
+  --input: oklch(0.89 0.02 75);
+  --ring: oklch(0.65 0.08 62);
+  --chart-1: oklch(0.42 0.09 50);
+  --chart-2: oklch(0.65 0.08 62);
+  --chart-3: oklch(0.82 0.06 72);
+  --chart-4: oklch(0.3 0.055 50);
+  --chart-5: oklch(0.9 0.04 75);
+  --sidebar: oklch(0.985 0.008 78);
+  --sidebar-foreground: oklch(0.3 0.055 50);
+  --sidebar-primary: oklch(0.42 0.09 50);
+  --sidebar-primary-foreground: oklch(0.985 0.01 80);
+  --sidebar-accent: oklch(0.95 0.025 75);
+  --sidebar-accent-foreground: oklch(0.3 0.055 50);
+  --sidebar-border: oklch(0.915 0.018 75);
+  --sidebar-ring: oklch(0.65 0.08 62);
+  --shadow-soft: 0 1px 2px oklch(0.3 0.05 50 / 0.04), 0 4px 16px -8px oklch(0.3 0.05 50 / 0.08);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { overflow-x: hidden; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+@utility eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-muted-foreground);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@layer base {
+  * { letter-spacing: 0 !important; }
+  h1 { font-size: 1.875rem; line-height: 1.2; }
+}
