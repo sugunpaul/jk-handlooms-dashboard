@@ -62,14 +62,16 @@ export function ProductForm({ initial, isNew }: { initial: Product; isNew: boole
     router.push("/products");
   }
 
+  // Shown in the header and again at the bottom, so a long form can be saved without scrolling back up.
+  const formActions = <>
+    <Button variant="outline" asChild><Link href="/products">Cancel</Link></Button>
+    <Button variant="outline" disabled={saving} onClick={() => save("draft")}>Save draft</Button>
+    <Button disabled={saving} onClick={() => save(p.status === "draft" ? "active" : undefined)}>{saving ? "Saving…" : p.status === "draft" ? "Publish" : "Save changes"}</Button>
+  </>;
+
   return (
     <div>
-      <PageHeader eyebrow="Catalog · Products" title={isNew ? "Add Product" : p.name || "Edit Product"}
-        actions={<>
-          <Button variant="outline" asChild><Link href="/products">Cancel</Link></Button>
-          <Button variant="outline" disabled={saving} onClick={() => save("draft")}>Save draft</Button>
-          <Button disabled={saving} onClick={() => save(p.status === "draft" ? "active" : undefined)}>{saving ? "Saving…" : p.status === "draft" ? "Publish" : "Save changes"}</Button>
-        </>} />
+      <PageHeader eyebrow="Catalog · Products" title={isNew ? "Add Product" : p.name || "Edit Product"} actions={formActions} />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Panel title="Product Information">
@@ -135,6 +137,7 @@ export function ProductForm({ initial, isNew }: { initial: Product; isNew: boole
           </Panel>
         </div>
       </div>
+      <div className="mt-8 flex flex-wrap justify-end gap-3 border-t border-border pt-6">{formActions}</div>
     </div>
   );
 }
