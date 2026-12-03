@@ -7,7 +7,7 @@ import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/jk-logo.png";
-import { signIn } from "@/lib/auth";
+import { DEMO_LOGIN, signIn } from "@/lib/auth";
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email address").max(255),
@@ -78,7 +78,7 @@ export function LoginForm() {
             </Button>
           </div>
           <p className="mt-8 rounded-md border border-dashed border-border bg-cream/60 px-3 py-2 text-center text-xs text-muted-foreground">
-            Demo access: owner@jkhandlooms.in · handloom123
+            Demo access: {DEMO_LOGIN.email} · {DEMO_LOGIN.password}
           </p>
         </form>
       </div>
