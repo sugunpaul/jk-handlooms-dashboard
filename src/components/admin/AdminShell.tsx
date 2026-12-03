@@ -5,24 +5,29 @@ import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { LogOut } from "lucide-react";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
-import { getSession, signOut, useSession } from "@/lib/auth";
+import { checkSession, signOut, useAuthState } from "@/lib/auth";
 
 const noopSubscribe = () => () => {};
 
 /**
- * The single auth gate for every admin page. Like the original client-only layout route,
- * it renders nothing on the server and checks the session on each navigation, sending
- * signed-out visitors to /login?redirect=<path>.
+ * The single auth gate for every admin page. It renders nothing on the server, asks the API
+ * who is signed in on first load, and sends signed-out visitors to /login?redirect=<path>.
  */
 export function AdminShell({ children }: { children: ReactNode }) {
   const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
-  const session = useSession();
+  const auth = useAuthState();
+  const session = auth.status === "signed-in" ? auth.session : null;
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (hydrated && !getSession()) router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
-  }, [hydrated, pathname, router]);
+    // Network errors leave the user signed out, which sends them to /login below.
+    if (hydrated && auth.status === "unknown") checkSession().catch(() => {});
+  }, [hydrated, auth.status]);
+
+  useEffect(() => {
+    if (hydrated && auth.status === "signed-out") router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+  }, [hydrated, auth.status, pathname, router]);
 
   if (!hydrated || !session) return null;
 

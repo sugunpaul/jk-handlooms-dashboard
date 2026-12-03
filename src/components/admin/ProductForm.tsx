@@ -19,9 +19,10 @@ const WEAVES = ["Kanjivaram", "Gadwal", "Banarasi", "Mysore Silk", "Soft Silk", 
 
 export const blankProduct = (): Product => ({
   id: uid("prd"), name: "", slug: "", sku: "", description: "", categoryId: "", collectionId: null, weave: "Kanjivaram",
+  fabric: "", color: "", occasion: "",
   price: 0, compareAtPrice: null, salePrice: null, costPrice: null, stockQuantity: 0, lowStockThreshold: 5, allowBackorder: false,
   status: "draft", isNewArrival: false, isBestseller: false, isFeatured: false, isLimitedEdition: false, isHandloom: true, isPremium: false,
-  images: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+  images: [], publishedAt: null, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
 });
 
 const schema = z.object({

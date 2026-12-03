@@ -14,7 +14,7 @@ export interface DB {
   activity: ActivityLog[]; inventoryTx: InventoryTransaction[]; settings: StoreSettings;
 }
 
-const KEY = "jk-admin-db-v1";
+const KEY = "jk-admin-db-v2"; // bumped when the record shapes changed to mirror the API
 const seed = (): DB => structuredClone({
   products: mock.mockProducts, categories: mock.mockCategories, collections: mock.mockCollections,
   orders: mock.mockOrders, customers: mock.mockCustomers, coupons: mock.mockCoupons, content: mock.mockContent,
@@ -92,7 +92,11 @@ export const actions = {
   adjustStock(productId: string, adjustment: number, reason: string) {
     const p = db.products.find((x) => x.id === productId); if (!p) return;
     const newQ = Math.max(0, p.stockQuantity + adjustment);
-    const tx: InventoryTransaction = { id: uid("itx"), productId, previousQuantity: p.stockQuantity, adjustment: newQ - p.stockQuantity, newQuantity: newQ, reason, adminId: CURRENT_ADMIN, createdAt: now() };
+    const tx: InventoryTransaction = {
+      id: uid("itx"), productId, productName: p.name, sku: p.sku, type: "adjustment",
+      previousQuantity: p.stockQuantity, adjustment: newQ - p.stockQuantity, newQuantity: newQ,
+      reason, orderId: null, adminId: CURRENT_ADMIN, createdAt: now(),
+    };
     commit({
       ...db,
       products: db.products.map((x) => (x.id === productId ? { ...x, stockQuantity: newQ, status: newQ === 0 && x.status === "active" ? "out_of_stock" : newQ > 0 && x.status === "out_of_stock" ? "active" : x.status } : x)),
@@ -115,7 +119,7 @@ export const actions = {
     const label = status.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
     commit({
       ...db,
-      orders: db.orders.map((x) => (x.id === id ? { ...x, status, timeline: [...x.timeline, { status: label, at: now() }] } : x)),
+      orders: db.orders.map((x) => (x.id === id ? { ...x, status, updatedAt: now(), timeline: [...x.timeline, { status: label, code: status, note: "", at: now(), by: CURRENT_ADMIN }] } : x)),
       activity: log(db, { action: "Changed order status", entity: "Order", entityName: o.number, previous: o.status, next: status }),
     });
   },
